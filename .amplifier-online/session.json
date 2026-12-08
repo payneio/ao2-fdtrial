@@ -1,0 +1,13 @@
+{
+ "project": "ao2-fdtrial",
+ "history": [
+  {
+   "role": "user",
+   "text": "a small sign-in page with a database for my team"
+  },
+  {
+   "role": "assistant",
+   "text": "{\"verdict\": \"supported\", \"summary\": \"Build one small web app with built-in sign-in and a managed PostgreSQL database for your app\\u2019s data. By default, anyone in your organization can open the app after signing in; access is not limited to your team.\", \"manifest\": \"name: ao2-fdtrial\\nresources:\\n  - postgres\\nservices:\\n  web:\\n    build: .\\n    ingress: public\\n    auth: login\\n    port: 8080\\n    uses:\\n      - postgres\", \"changes\": [\"Scaffold a server-rendered app and a root Dockerfile using an approved base image and pinned dependencies.\", \"Serve the page at `/` and rely on platform sign-in instead of collecting or storing users\\u2019 passwords.\", \"Listen on `0.0.0.0:8080` and return HTTP 200 from `GET /health` without querying PostgreSQL; include the build commit in the response.\", \"Connect to PostgreSQL over TLS using `DB_HOST`, `DB_NAME`, `DB_USER`, and a token from the service identity; obtain a fresh token when opening new connections rather than configuring `DATABASE_URL`.\", \"Add schema migrations for the app\\u2019s data and retry database setup if the database is not ready yet.\"]}"
+  }
+ ]
+}

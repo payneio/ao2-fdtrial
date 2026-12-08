@@ -1,0 +1,11 @@
+name: ao2-fdtrial
+resources:
+  - postgres
+services:
+  web:
+    build: .
+    ingress: public
+    auth: login
+    port: 8080
+    uses:
+      - postgres
